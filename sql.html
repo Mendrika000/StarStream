@@ -1,0 +1,1224 @@
+-- Base de données: `animze_db`
+
+--
+-- Structure de la table `users`
+--
+CREATE TABLE `users` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `username` VARCHAR(50) NOT NULL UNIQUE,
+  `email` VARCHAR(100) NOT NULL UNIQUE,
+  `password` VARCHAR(255) NOT NULL, -- Haché
+  `role` ENUM('user', 'admin') DEFAULT 'user',
+  `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+
+
+/* Dans votre fichier style.css */
+
+nav a {
+    color: #e5e5e5;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 1.1em;
+    padding: 5px 0; /* Ajout d'un petit padding pour l'animation */
+    position: relative; /* Pour positionner l'underline ou autre effet */
+    transition: color 0.3s ease, transform 0.3s ease, background-color 0.3s ease; /* Transition pour plusieurs propriétés */
+    display: inline-block; /* Pour que le transform s'applique correctement */
+}
+
+nav a:hover {
+    color: #b3b3b3; /* Couleur de survol existante */
+    transform: translateY(-2px); /* Léger mouvement vers le haut */
+    /* background-color: rgba(229, 9, 20, 0.2); */ /* Optionnel: un léger fond rouge transparent au survol */
+    /* border-radius: 3px; */ /* Optionnel: arrondir les coins du fond */
+}
+
+/* OU, pour un effet d'underline qui glisse */
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    transform: scaleX(0);
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: #e50914; /* Couleur de la barre */
+    transform-origin: bottom right;
+    transition: transform 0.3s ease-out;
+}
+
+nav a:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+
+
+
+
+
+
+/* style.css */
+
+/* Styles généraux pour le header */
+header {
+    background-color: #1a1a1a; /* Fond de l'en-tête */
+    padding: 10px 20px;
+    display: flex; /* Utilisation de Flexbox pour l'alignement */
+    justify-content: space-between; /* Espacer les éléments */
+    align-items: center; /* Aligner verticalement */
+    flex-wrap: wrap; /* Permet aux éléments de passer à la ligne si l'espace manque */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.logo img {
+    width: 120px;
+    height: 80px;
+    object-fit: contain; /* Assure que l'image tient dans les dimensions */
+}
+
+/* Navigation principale */
+nav {
+    display: flex; /* Utiliser flexbox pour les liens de navigation */
+    align-items: center;
+}
+
+nav a {
+    color: #e5e5e5;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 1.1em;
+    padding: 5px 0;
+    position: relative;
+    transition: color 0.3s ease, transform 0.3s ease;
+    display: inline-block;
+}
+
+nav a:hover {
+    color: #b3b3b3;
+    transform: translateY(-2px);
+}
+
+/* Animation de soulignement (si vous l'utilisez) */
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    transform: scaleX(0);
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: #e50914;
+    transform-origin: bottom right;
+    transition: transform 0.3s ease-out;
+}
+
+nav a:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+/* Barre de recherche */
+.search-bar {
+    display: flex; /* Utiliser flexbox pour le formulaire de recherche */
+    align-items: center;
+    margin-left: 20px; /* Espace à gauche pour séparer de la nav */
+}
+
+.search-bar input[type="text"] {
+    padding: 8px 12px;
+    border: 1px solid #555;
+    border-radius: 5px;
+    background-color: #333;
+    color: #e5e5e5;
+    font-size: 1em;
+    width: 150px; /* Largeur par défaut */
+    transition: width 0.3s ease;
+}
+
+.search-bar input[type="text"]:focus {
+    width: 200px; /* Agrandir à la mise au point */
+    border-color: #e50914;
+    outline: none;
+}
+
+.search-bar button {
+    background-color: #e50914;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 10px;
+    cursor: pointer;
+    margin-left: 5px;
+}
+
+.search-bar button:hover {
+    background-color: #c40812;
+}
+
+
+/* Section d'authentification */
+.auth {
+    display: flex;
+    align-items: center;
+    margin-left: 20px; /* Espace pour séparer de la barre de recherche */
+}
+
+.auth a {
+    color: #e5e5e5;
+    text-decoration: none;
+    margin-left: 15px; /* Marge entre les liens auth */
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.auth a:hover {
+    background-color: #e50914;
+    color: white;
+}
+
+.auth .user-menu {
+    position: relative;
+    display: inline-block;
+}
+
+.auth .user-menu > a { /* Cible le lien direct du menu utilisateur */
+    background-color: #333;
+    padding: 8px 15px;
+    border-radius: 5px;
+    display: block; /* Important pour que le padding et le bg s'appliquent */
+}
+
+.auth .user-menu > a:hover {
+    background-color: #555;
+    color: white;
+}
+
+.auth .user-menu .dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #333;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.6);
+    z-index: 1;
+    border-radius: 5px;
+    right: 0; /* Aligner à droite pour ne pas déborder */
+    top: 100%; /* Juste en dessous du bouton parent */
+    margin-top: 5px; /* Petit espace */
+}
+
+.auth .user-menu .dropdown-content a {
+    color: #e5e5e5;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+    margin: 0; /* Supprimer les marges héritées */
+}
+
+.auth .user-menu .dropdown-content a:hover {
+    background-color: #e50914;
+}
+
+.auth .user-menu:hover .dropdown-content {
+    display: block;
+}
+
+/* ========================================================================== */
+/* MEDIA QUERIES POUR LA RESPONSIVITÉ                       */
+/* ========================================================================== */
+
+/* Par défaut, cacher l'icône du menu hamburger */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    margin-left: 20px;
+}
+
+.menu-toggle span {
+    height: 3px;
+    width: 25px;
+    background-color: #e5e5e5;
+    margin-bottom: 4px;
+    border-radius: 2px;
+    transition: all 0.3s ease-in-out;
+}
+
+
+/* Pour les écrans plus petits que 1024px (par exemple, tablettes et mobiles) */
+@media (max-width: 1024px) {
+    header {
+        padding: 10px;
+    }
+
+    nav {
+        margin-right: 15px; /* Ajuster la marge si nécessaire */
+    }
+
+    .search-bar {
+        margin-left: 10px;
+    }
+
+    .search-bar input[type="text"] {
+        width: 120px; /* Réduire la largeur par défaut sur tablette */
+    }
+
+    .search-bar input[type="text"]:focus {
+        width: 180px; /* Agrandir moins sur tablette */
+    }
+
+    .auth {
+        margin-left: 10px;
+    }
+}
+
+
+/* Pour les écrans très petits (mobiles, max 768px ou moins) */
+@media (max-width: 768px) {
+    header {
+        flex-wrap: wrap; /* Permet aux éléments de passer à la ligne */
+        justify-content: space-between; /* Assure que le logo et le menu hamburger sont aux extrémités */
+        padding: 10px 15px;
+    }
+
+    .logo {
+        flex-grow: 1; /* Permet au logo de prendre plus d'espace si nécessaire */
+    }
+
+    nav {
+        display: none; /* Cacher la navigation principale par défaut */
+        flex-direction: column; /* Les liens du menu hamburger seront en colonne */
+        width: 100%; /* Occupe toute la largeur sous l'en-tête */
+        background-color: #222; /* Fond pour le menu déroulant */
+        position: absolute; /* Positionner sous l'en-tête */
+        top: 80px; /* Hauteur de votre header, ajustez si besoin */
+        left: 0;
+        z-index: 1000; /* Assurer qu'il est au-dessus d'autres contenus */
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);
+        padding: 10px 0;
+        border-top: 1px solid #444;
+    }
+
+    nav a {
+        margin: 10px 20px; /* Marge pour les liens du menu mobile */
+        text-align: left;
+        padding: 8px 0;
+        border-bottom: 1px solid #333; /* Séparateur */
+    }
+    nav a:last-child {
+        border-bottom: none;
+    }
+
+    /* Afficher l'icône du menu hamburger */
+    .menu-toggle {
+        display: flex; /* Afficher l'icône hamburger */
+        order: 3; /* Placer l'icône après la barre de recherche ou l'authentification */
+        margin-left: auto; /* Pousser à droite */
+    }
+    .search-bar {
+        order: 2; /* Déplacer la barre de recherche */
+        margin-left: auto; /* Aligner à droite */
+        width: auto; /* Laisser la largeur s'adapter */
+        margin-right: 15px; /* Espacement */
+    }
+    .search-bar input[type="text"] {
+        width: 80px; /* Encore plus petit sur mobile */
+    }
+    .search-bar input[type="text"]:focus {
+        width: 120px;
+    }
+
+    .auth {
+        order: 4; /* Déplacer l'authentification */
+        margin-left: 15px; /* Aligner à droite de la barre de recherche */
+    }
+
+    /* Quand le menu est ouvert (via JavaScript) */
+    header.menu-open nav {
+        display: flex; /* Afficher le menu */
+    }
+    .menu-toggle.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+    .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+    .menu-toggle.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -5px);
+    }
+}
+
+/* Pour les très petits écrans si nécessaire */
+@media (max-width: 480px) {
+    .auth {
+        flex-direction: column; /* Empiler les liens "Se connecter"/"S'inscrire" */
+        align-items: flex-end; /* Aligner à droite */
+    }
+    .auth a {
+        margin-left: 0;
+        margin-top: 10px;
+    }
+    .search-bar button {
+        padding: 6px 8px; /* Réduire la taille des boutons */
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="comments-container">
+    <h2>Commentaires</h2>
+    <?php if (!$loggedIn): ?>
+        <p class="error-message">Vous devez être connecté pour laisser un commentaire. <a href="login.php" style="color:#e50914;">Connectez-vous ici</a>.</p>
+    <?php else: ?>
+        <div id="commentMessage"></div> <div class="comment-form-container">
+            <form id="commentForm" action="submit_comment.php" method="post">
+                <input type="hidden" name="video_id" value="<?php echo htmlspecialchars($video_id); ?>">
+                <textarea name="comment_text" placeholder="Écrivez votre commentaire..." required></textarea>
+                <button type="submit">Poster le commentaire</button>
+            </form>
+        </div>
+    <?php endif; ?>
+
+    <div id="commentsList" class="comments-list">
+        <?php if (!empty($comments)): ?>
+            <?php foreach ($comments as $comment): ?>
+                <div class="comment-item">
+                    <img src="<?php echo !empty($comment['profile_picture']) ? htmlspecialchars($comment['profile_picture']) : 'uploads/profile_pictures/default_profile.png'; ?>" alt="Photo de profil de <?php echo htmlspecialchars($comment['username']); ?>" class="comment-avatar">
+                    <div class="comment-content">
+                        <div class="comment-meta">
+                            <span class="comment-author"><?php echo htmlspecialchars($comment['username']); ?></span>
+                            <span class="comment-date"><?php echo date("d/m/Y H:i", strtotime($comment['created_at'])); ?></span>
+                        </div>
+                        <p class="comment-text"><?php echo nl2br(htmlspecialchars($comment['comment_text'])); ?></p>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <p>Aucun commentaire pour le moment.</p>
+        <?php endif; ?>
+    </div>
+</div>
+
+
+
+// NOUVEAU: Gestion du formulaire de commentaire via AJAX
+            const commentForm = document.getElementById('commentForm');
+            const commentsList = document.getElementById('commentsList');
+            const commentMessage = document.getElementById('commentMessage');
+
+            if (commentForm) {
+                commentForm.addEventListener('submit', function(e) {
+                    e.preventDefault(); // Empêche l'envoi traditionnel du formulaire
+
+                    const formData = new FormData(commentForm); // Récupère les données du formulaire
+                    const commentTextarea = commentForm.querySelector('textarea[name="comment_text"]');
+
+                    // Effacer les messages précédents
+                    commentMessage.innerHTML = '';
+                    commentMessage.classList.remove('success-message', 'error-message');
+
+                    fetch('submit_comment.php', { // Assurez-vous que submit_comment.php est dans le même dossier
+                        method: 'POST',
+                        body: formData
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            commentTextarea.value = ''; // Vider le champ de texte
+                            commentMessage.textContent = data.message;
+                            commentMessage.classList.add('success-message');
+                            commentsList.innerHTML = data.commentsHtml; // Mettre à jour la liste des commentaires
+                        } else {
+                            commentMessage.textContent = data.message;
+                            commentMessage.classList.add('error-message');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Erreur réseau lors de l\'envoi du commentaire:', error);
+                        commentMessage.textContent = 'Une erreur est survenue lors de l\'envoi du commentaire.';
+                        commentMessage.classList.add('error-message');
+                    });
+                });
+            }
+            
+            
+            
+            
+            
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Logique Autoplay et boutons Suivant/Précédent (Si vous aviez d'autres scripts ici, gardez-les)
+        const videoPlayer = document.querySelector('video');
+        if (videoPlayer) {
+            videoPlayer.addEventListener('ended', function() {
+                const nextVideoIdToAutoplay = <?php echo json_encode($next_video_id); ?>;
+                console.log('Video ended. Next video ID for autoplay:', nextVideoIdToAutoplay);
+                if (nextVideoIdToAutoplay) {
+                    window.location.href = 'watch.php?id=' + nextVideoIdToAutoplay;
+                } else {
+                    console.log('Autoplay: Aucune vidéo suivante trouvée pour l\'autoplay.');
+                }
+            });
+        }
+
+        // NOUVEAU: Gestion du formulaire de commentaire via AJAX
+        const commentForm = document.getElementById('commentForm');
+        const commentsList = document.getElementById('commentsList');
+        const commentMessage = document.getElementById('commentMessage');
+
+        if (commentForm) { // Cette condition devrait maintenant fonctionner correctement
+            commentForm.addEventListener('submit', function(e) {
+                e.preventDefault(); // Empêche l'envoi traditionnel du formulaire
+
+                const formData = new FormData(commentForm); // Récupère les données du formulaire
+                const commentTextarea = commentForm.querySelector('textarea[name="comment_text"]');
+
+                // Effacer les messages précédents
+                commentMessage.innerHTML = '';
+                commentMessage.classList.remove('success-message', 'error-message');
+
+                fetch('submit_comment.php', { // Assurez-vous que submit_comment.php est dans le même dossier
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        commentTextarea.value = ''; // Vider le champ de texte
+                        commentMessage.textContent = data.message;
+                        commentMessage.classList.add('success-message');
+                        // Optionnel: Faire défiler vers le haut de la liste de commentaires pour voir le nouveau
+                        // commentsList.scrollTop = 0;
+                        commentsList.innerHTML = data.commentsHtml; // Mettre à jour la liste des commentaires
+                    } else {
+                        commentMessage.textContent = data.message;
+                        commentMessage.classList.add('error-message');
+                    }
+                })
+                .catch(error => {
+                    console.error('Erreur réseau lors de l\'envoi du commentaire:', error);
+                    commentMessage.textContent = 'Une erreur est survenue lors de l\'envoi du commentaire.';
+                    commentMessage.classList.add('error-message');
+                });
+            });
+        }
+    }); // Fin de document.addEventListener('DOMContentLoaded', function() { ... });
+</script>
+
+
+
+
+
+/* Comments Section */
+.comments-container {
+    flex-basis: 100%; /* Prend toute la largeur disponible */
+    margin-top: 30px;
+    background-color: #1a1a1a;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    text-align: left; /* Aligner le texte à gauche dans la section des commentaires */
+}
+
+.comments-container h2 {
+    color: #e50914;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.8em;
+    text-align: center; /* Centrer le titre des commentaires */
+}
+
+.comment-form-container {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #333;
+}
+
+.comment-form-container textarea {
+    width: calc(100% - 20px);
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border: 1px solid #555;
+    background-color: #333;
+    color: #e5e5e5;
+    resize: vertical;
+    min-height: 80px;
+}
+
+.comment-form-container button {
+    background-color: #e50914;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+}
+
+.comment-form-container button:hover {
+    background-color: #ff0b16;
+}
+
+.comments-list {
+    max-height: 500px; /* Limite la hauteur de la liste de commentaires */
+    overflow-y: auto; /* Ajoute une barre de défilement si nécessaire */
+    padding-right: 10px; /* Espace pour la barre de défilement */
+}
+
+.comment-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    background-color: #2a2a2a;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.comment-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 15px;
+    border: 2px solid #e50914;
+}
+
+.comment-content {
+    flex-grow: 1;
+}
+
+.comment-meta {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+    justify-content: space-between; /* Pour espacer les meta et les actions */
+    flex-wrap: wrap; /* Permet un retour à la ligne sur petits écrans */
+}
+
+.comment-author {
+    font-weight: bold;
+    color: #e50914;
+    margin-right: 10px;
+}
+
+.comment-date {
+    font-size: 0.85em;
+    color: #b3b3b3;
+}
+
+.comment-text {
+    margin: 0;
+    color: #ccc;
+    line-height: 1.5;
+    white-space: pre-wrap; /* Pour conserver les retours à la ligne */
+}
+
+.comment-actions {
+    margin-left: auto; /* Pousse les actions à droite */
+}
+
+.comment-actions button {
+    background: none;
+    border: none;
+    color: #b3b3b3;
+    cursor: pointer;
+    font-size: 0.85em;
+    margin-left: 10px;
+    transition: color 0.3s ease;
+}
+
+.comment-actions button:hover {
+    color: #e50914;
+}
+
+.comment-edit-textarea {
+    width: calc(100% - 10px);
+    padding: 5px;
+    margin-top: 10px;
+    border-radius: 3px;
+    border: 1px solid #777;
+    background-color: #444;
+    color: #e5e5e5;
+    resize: vertical;
+    min-height: 60px;
+}
+
+
+
+
+
+
+
+<div class="comment-item" id="comment-<?php echo htmlspecialchars($comment['comment_id']); ?>">
+    <img src="<?php echo !empty($comment['profile_picture']) ? htmlspecialchars($comment['profile_picture']) : 'uploads/profile_pictures/default_profile.png'; ?>" alt="Photo de profil de <?php echo htmlspecialchars($comment['username']); ?>" class="comment-avatar">
+    <div class="comment-content">
+        <div class="comment-meta">
+            <div>
+                <span class="comment-author"><?php echo htmlspecialchars($comment['username']); ?></span>
+                <span class="comment-date"><?php echo date("d/m/Y H:i", strtotime($comment['created_at'])); ?></span>
+            </div>
+            <?php if ($loggedIn && ($user_id == $comment['user_comment_id'] || $userRole == 'admin')): ?>
+                <div class="comment-actions">
+                    <button class="edit-comment-btn" data-comment-id="<?php echo htmlspecialchars($comment['comment_id']); ?>" data-video-id="<?php echo htmlspecialchars($video_id); ?>">Modifier</button>
+                    <button class="delete-comment-btn" data-comment-id="<?php echo htmlspecialchars($comment['comment_id']); ?>" data-video-id="<?php echo htmlspecialchars($video_id); ?>">Supprimer</button>
+                </div>
+            <?php endif; ?>
+        </div>
+        <p class="comment-text" id="comment-text-<?php echo htmlspecialchars($comment['comment_id']); ?>"><?php echo nl2br(htmlspecialchars($comment['comment_text'])); ?></p>
+    </div>
+</div>
+
+CREATE TABLE video_ratings (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    video_id INT NOT NULL,
+    rating INT NOT NULL CHECK (rating >= 1 AND rating <= 5),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (user_id, video_id), -- Un utilisateur ne peut noter une vidéo qu'une seule fois
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (video_id) REFERENCES videos(id) ON DELETE CASCADE
+);
+
+
+
+
+
+
+
+
+// NOUVEAU: Gestion de la modification et suppression des commentaires
+        function setupCommentActionListeners() {
+            document.querySelectorAll('.edit-comment-btn').forEach(button => {
+                button.onclick = function() {
+                    const commentId = this.dataset.commentId;
+                    const videoId = this.dataset.videoId;
+                    const commentTextElement = document.getElementById(`comment-text-${commentId}`);
+                    const originalText = commentTextElement.textContent.trim();
+
+                    // Remplacer le texte par un textarea pour l'édition
+                    commentTextElement.innerHTML = `
+                        <textarea class="comment-edit-textarea">${originalText}</textarea>
+                        <button class="save-edit-btn" data-comment-id="${commentId}" data-video-id="${videoId}">Enregistrer</button>
+                        <button class="cancel-edit-btn" data-comment-id="${commentId}">Annuler</button>
+                    `;
+
+                    // Focus sur le textarea
+                    commentTextElement.querySelector('.comment-edit-textarea').focus();
+
+                    // Cacher les boutons Modifier/Supprimer originaux pour ce commentaire
+                    this.closest('.comment-actions').style.display = 'none';
+
+                    // Gérer l'enregistrement de la modification
+                    document.querySelector(`.save-edit-btn[data-comment-id="${commentId}"]`).onclick = function() {
+                        const newText = commentTextElement.querySelector('.comment-edit-textarea').value.trim();
+                        if (newText === "" || newText === originalText) {
+                            alert("Le commentaire ne peut pas être vide ou inchangé.");
+                            // Revenir à l'état original
+                            commentTextElement.textContent = originalText;
+                            this.closest('.comment-actions').style.display = 'block';
+                            return;
+                        }
+
+                        fetch('edit_comment.php', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                            body: `comment_id=${commentId}&new_comment_text=${encodeURIComponent(newText)}&video_id=${videoId}`
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                commentMessage.textContent = data.message;
+                                commentMessage.classList.remove('error-message');
+                                commentMessage.classList.add('success-message');
+                                commentsList.innerHTML = data.commentsHtml; // Mettre à jour la liste complète
+                                // Re-attacher les écouteurs pour les nouveaux boutons
+                                setupCommentActionListeners();
+                            } else {
+                                commentMessage.textContent = data.message;
+                                commentMessage.classList.remove('success-message');
+                                commentMessage.classList.add('error-message');
+                                // Revenir à l'état original en cas d'échec
+                                commentTextElement.textContent = originalText;
+                                this.closest('.comment-actions').style.display = 'block';
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Erreur réseau lors de la modification:', error);
+                            commentMessage.textContent = 'Une erreur réseau est survenue lors de la modification du commentaire.';
+                            commentMessage.classList.remove('success-message');
+                            commentMessage.classList.add('error-message');
+                            // Revenir à l'état original en cas d'échec réseau
+                            commentTextElement.textContent = originalText;
+                            this.closest('.comment-actions').style.display = 'block';
+                        });
+                    };
+
+                    // Gérer l'annulation de la modification
+                    document.querySelector(`.cancel-edit-btn[data-comment-id="${commentId}"]`).onclick = function() {
+                        commentTextElement.textContent = originalText;
+                        this.closest('.comment-actions').style.display = 'block';
+                    };
+                };
+            });
+
+            document.querySelectorAll('.delete-comment-btn').forEach(button => {
+                button.onclick = function() {
+                    const commentId = this.dataset.commentId;
+                    const videoId = this.dataset.videoId;
+                    if (confirm("Êtes-vous sûr de vouloir supprimer ce commentaire ?")) {
+                        fetch('delete_comment.php', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                            body: `comment_id=${commentId}&video_id=${videoId}`
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                commentMessage.textContent = data.message;
+                                commentMessage.classList.remove('error-message');
+                                commentMessage.classList.add('success-message');
+                                commentsList.innerHTML = data.commentsHtml; // Mettre à jour la liste complète
+                                // Re-attacher les écouteurs pour les nouveaux boutons
+                                setupCommentActionListeners();
+                            } else {
+                                commentMessage.textContent = data.message;
+                                commentMessage.classList.remove('success-message');
+                                commentMessage.classList.add('error-message');
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Erreur réseau lors de la suppression:', error);
+                            commentMessage.textContent = 'Une erreur réseau est survenue lors de la suppression du commentaire.';
+                            commentMessage.classList.remove('success-message');
+                            commentMessage.classList.add('error-message');
+                        });
+                    }
+                };
+            });
+        }
+
+        // Appeler la fonction pour la première fois au chargement
+        setupCommentActionListeners();
+
+
+// admin_dashboard.php
+session_start();
+require_once 'config.php'; // Assurez-vous que ce fichier connecte bien à la base de données ($conn)
+
+// ... (le reste de votre code) ...
+
+// Traitement du formulaire d'upload lorsque soumis
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["upload_video"])) {
+    // ... (votre code de validation des champs title, description, video_file, thumbnail_file, genres) ...
+
+    // 6. Traitement de la série sélectionnée
+    $selected_series_id = null; // Initialiser à null
+    if (isset($_POST["series_id"]) && !empty($_POST["series_id"])) {
+        $selected_series_id = intval($_POST["series_id"]);
+        // Optionnel: vérifier si $selected_series_id existe dans la base de données si nécessaire
+    }
+
+
+    // Vérifier les erreurs avant d'insérer dans la base de données
+    if (empty($title_err) && empty($description_err) && empty($video_err) && empty($thumbnail_err) && empty($genres_err) && $video_filename && $thumbnail_filename && $conn) {
+
+        $conn->begin_transaction(); // Commencer une transaction
+
+        try {
+            // Insérer la vidéo dans la table `videos`
+            // La colonne series_id peut accepter NULL
+            $sql_insert_video = "INSERT INTO videos (title, description, filename, thumbnail, uploaded_by, series_id) VALUES (?, ?, ?, ?, ?, ?)";
+            if ($stmt_video = $conn->prepare($sql_insert_video)) {
+                $uploaded_by_id = $_SESSION["id"];
+
+                // Modification ici : utiliser un type 'i' pour l'ID de série s'il est défini, sinon 's' pour NULL et passer une chaîne 'NULL'
+                if ($selected_series_id === null) {
+                    // Si aucune série n'est sélectionnée, insérer NULL pour series_id
+                    // Note: 's' est utilisé pour lier NULL comme une chaîne, la base de données convertira en NULL si la colonne le permet.
+                    $stmt_video->bind_param("ssssis", $title, $description, $video_filename, $thumbnail_filename, $uploaded_by_id, $selected_series_id); // Change 'i' to 's' for series_id and add it
+                    $stmt_video->bind_param("ssssii", $title, $description, $video_filename, $thumbnail_filename, $uploaded_by_id, $selected_series_id); // Original correct line when series_id is not null
+                    // Correction: Il faut lier null directement, ou changer la requête si le type est 's' et la valeur est null.
+                    // Une approche plus robuste est d'utiliser un paramètre de type 'i' et de passer null si $selected_series_id est null.
+                    // Cependant, bind_param n'accepte pas directement null pour les types entiers.
+                    // La meilleure pratique est de modifier la requête SQL si l'ID de série est facultatif.
+
+                    // Solution plus simple et directe pour votre structure actuelle:
+                    // Si series_id peut être NULL dans la base de données, la requête doit être flexible.
+                    // Si $selected_series_id est null, on insère explicitement NULL.
+                    $sql_insert_video = "INSERT INTO videos (title, description, filename, thumbnail, uploaded_by" . ($selected_series_id !== null ? ", series_id" : "") . ") VALUES (?, ?, ?, ?, ?" . ($selected_series_id !== null ? ", ?" : "") . ")";
+                    if ($stmt_video = $conn->prepare($sql_insert_video)) {
+                        if ($selected_series_id !== null) {
+                            $stmt_video->bind_param("ssssii", $title, $description, $video_filename, $thumbnail_filename, $uploaded_by_id, $selected_series_id);
+                        } else {
+                            $stmt_video->bind_param("ssssi", $title, $description, $video_filename, $thumbnail_filename, $uploaded_by_id);
+                        }
+                    }
+
+                } else {
+                    $stmt_video->bind_param("ssssii", $title, $description, $video_filename, $thumbnail_filename, $uploaded_by_id, $selected_series_id);
+                }
+
+                if ($stmt_video->execute()) {
+                    $video_id = $conn->insert_id; // Récupère l'ID de la vidéo nouvellement insérée
+
+                    // ... (votre code d'insertion des genres) ...
+
+                    $conn->commit(); // Valider la transaction
+                    $upload_success = "La vidéo a été uploadée avec succès !";
+                    // Réinitialiser les champs du formulaire après succès
+                    $title = $description = "";
+                    $selected_genres = [];
+                    $selected_series_id = null; // Réinitialiser la sélection de série
+                } else {
+                    throw new Exception("Erreur lors de l'insertion de la vidéo: " . $stmt_video->error);
+                }
+                $stmt_video->close();
+            } else {
+                throw new Exception("Erreur de préparation de la requête vidéo: " . $conn->error);
+            }
+        } catch (Exception $e) {
+            $conn->rollback(); // Annuler la transaction en cas d'erreur
+            $video_err = $e->getMessage();
+            // Supprimer les fichiers uploadés si la transaction échoue
+            if ($video_filename && file_exists("uploads/videos/" . $video_filename)) {
+                unlink("uploads/videos/" . $video_filename);
+            }
+            if ($thumbnail_filename && file_exists("uploads/thumbnails/" . $thumbnail_filename)) {
+                unlink("uploads/thumbnails/" . $thumbnail_filename);
+            }
+        }
+    } else {
+        // Dans le cas d'erreurs, les champs du formulaire devraient conserver leurs valeurs
+        if (isset($_POST["title"])) $title = $_POST["title"];
+        if (isset($_POST["description"])) $description = $_POST["description"];
+        if (isset($_POST['genres']) && is_array($_POST['genres'])) $selected_genres = array_map('intval', $_POST['genres']);
+        if (isset($_POST["series_id"])) $selected_series_id = intval($_POST["series_id"]);
+    }
+}
+
+--
+-- Structure de la table `videos`
+--
+CREATE TABLE `videos` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `title` VARCHAR(255) NOT NULL,
+  `description` TEXT,
+  `filename` VARCHAR(255) NOT NULL UNIQUE, -- Nom du fichier vidéo sur le serveur
+  `thumbnail` VARCHAR(255), -- Nom du fichier miniature
+  `genre` VARCHAR(100),
+  `duration` INT(11), -- Durée en secondes
+  `views` INT(11) DEFAULT 0,
+  `uploaded_by` INT(11),
+  `uploaded_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (`uploaded_by`) REFERENCES `users`(`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Structure de la table `comments`
+--
+CREATE TABLE `comments` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `video_id` INT(11) NOT NULL,
+  `user_id` INT(11) NOT NULL,
+  `comment_text` TEXT NOT NULL,
+  `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (`video_id`) REFERENCES `videos`(`id`) ON DELETE CASCADE,
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Structure de la table `reactions` (pour likes/dislikes ou autres émojis)
+--
+CREATE TABLE `reactions` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `video_id` INT(11) NOT NULL,
+  `user_id` INT(11) NOT NULL,
+  `type` VARCHAR(50) NOT NULL, -- Ex: 'like', 'dislike', 'love', 'haha'
+  `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE (`video_id`, `user_id`), -- Un utilisateur ne peut réagir qu'une fois par vidéo
+  FOREIGN KEY (`video_id`) REFERENCES `videos`(`id`) ON DELETE CASCADE,
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE user_favorites (
+    id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    user_id INT NOT NULL,
+    video_id INT NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    -- Ajout de contraintes de clé étrangère pour assurer l'intégrité référentielle
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (video_id) REFERENCES videos(id) ON DELETE CASCADE,
+    -- Empêche un utilisateur d'ajouter la même vidéo plusieurs fois en favori
+    UNIQUE (user_id, video_id)
+);
+
+CREATE TABLE user_history (
+    id INT NOT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    user_id INT NOT NULL,
+    video_id INT NOT NULL,
+    viewed_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP, -- Met à jour la date si l'entrée existe déjà
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (video_id) REFERENCES videos(id) ON DELETE CASCADE,
+    UNIQUE (user_id, video_id) -- Empêche les doublons pour la même vidéo vue par le même utilisateur
+);
+
+CREATE TABLE `user_history` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `user_id` INT NOT NULL,
+  `video_id` INT NOT NULL,
+  `viewed_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE (`user_id`, `video_id`),
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE,
+  FOREIGN KEY (`video_id`) REFERENCES `videos`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Création de la table genres
+CREATE TABLE `genres` (
+    `id` INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    `name` VARCHAR(255) NOT NULL UNIQUE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Création de la table de liaison video_genres
+CREATE TABLE `video_genres` (
+    `video_id` INT NOT NULL,
+    `genre_id` INT NOT NULL,
+    PRIMARY KEY (`video_id`, `genre_id`), -- Clé primaire composite
+    FOREIGN KEY (`video_id`) REFERENCES `videos`(`id`) ON DELETE CASCADE,
+    FOREIGN KEY (`genre_id`) REFERENCES `genres`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+.user-menu {
+    position: relative;
+    display: inline-block;
+}
+
+.user-menu .dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #2a2a2a;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.8);
+    z-index: 1;
+    right: 0;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.user-menu .dropdown-content a {
+    color: #e5e5e5;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    border: none;
+    margin: 0;
+    text-align: left;
+}
+
+.user-menu .dropdown-content a:hover {
+    background-color: #e50914;
+    color: white;
+}
+
+.user-menu:hover .dropdown-content { /* C'est cette règle clé qui affiche le menu au survol */
+    display: block;
+}
+
+
+CREATE TABLE user_history (
+    id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    user_id INT NOT NULL,
+    video_id INT NOT NULL,
+    viewed_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (video_id) REFERENCES videos(id) ON DELETE CASCADE,
+    UNIQUE (user_id, video_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+
+/* ---- Styles pour les cartes vidéo améliorées ---- */
+.video-grid {
+    display: grid;
+    /* Adapte le nombre de colonnes en fonction de la taille de l'écran */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px; /* Augmente l'espace entre les cartes */
+    padding: 50px;
+    max-width: 1300px; /* Peut être augmenté pour plus de vidéos par ligne */
+    margin: 30px auto;
+}
+
+.video-card {
+    background-color: #1a1a1a; /* Fond plus sombre pour les cartes */
+    border-radius: 12px; /* Coins plus arrondis */
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.6); /* Ombre plus prononcée */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    text-decoration: none;
+    color: #e5e5e5;
+    position: relative; /* Pour les effets de superposition */
+    display: flex; /* Utilise flexbox pour le contenu */
+    flex-direction: column;
+}
+
+.video-card:hover {
+    transform: translateY(-8px); /* Soulève davantage la carte au survol */
+    box-shadow: 0 12px 35px rgba(0,0,0,0.8); /* Ombre encore plus intense */
+    background-color: #2a2a2a; /* Légèrement plus clair au survol */
+}
+
+.video-card img {
+    width: 100%;
+    height: 180px; /* Augmente la hauteur de la miniature */
+    object-fit: cover;
+    display: block;
+    border-bottom: 2px solid #e50914; /* Ajoute une petite ligne rouge sous l'image */
+}
+
+.video-card-info {
+    padding: 18px; /* Augmente le rembourrage */
+    flex-grow: 1; /* Permet à la section info de prendre l'espace restant */
+}
+
+.video-card-info h3 {
+    font-size: 1.4em; /* Titre légèrement plus grand */
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #e50914; /* Couleur rouge vif */
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.video-card-info p {
+    font-size: 0.95em; /* Description légèrement plus grande */
+    color: #b3b3b3;
+    line-height: 1.5;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 3; /* Limite la description à 3 lignes */
+    -webkit-box-orient: vertical;
+    margin-bottom: 0;
+}
+
+/* Styles pour le titre de section "Dernières vidéos ajoutées" */
+.latest-videos h2 {
+    text-align: center;
+    color: #e5e5e5;
+    font-size: 2.8em;
+    margin-top: 60px;
+    margin-bottom: 40px;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.5); /* Ombre de texte pour le titre */
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.latest-videos h2::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+    width: 80px; /* Ligne rouge sous le titre */
+    height: 4px;
+    background-color: #e50914;
+    border-radius: 2px;
+}
+
+/* Vous pouvez aussi ajouter des polices Google Fonts */
+/* Exemple : ajouter ceci au début de votre section <head> après le charset */
+/* <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet"> */
+
+/* Et ensuite, utilisez-les dans votre CSS */
+/* body { font-family: 'Roboto', sans-serif; } */
+/* h1, h2, h3 { font-family: 'Montserrat', sans-serif; } */
+
+
+<style>
+    /* Styles pour les animations de transition de page */
+    main {
+        opacity: 0; /* Commence invisible */
+        transform: translateY(20px); /* Commence légèrement décalé vers le bas */
+        animation: fadeInSlideUp 0.6s ease-out forwards; /* Anime en 0.6 secondes */
+    }
+
+    @keyframes fadeInSlideUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+
+/* style.css ou dans la balise <style> de votre <head> */
+
+header {
+    /* Propriétés pour fixer l'en-tête */
+    position: fixed; /* Rend l'élément fixe par rapport à la fenêtre de défilement */
+    top: 0;          /* Le positionne en haut de la fenêtre */
+    left: 0;         /* Le positionne à gauche de la fenêtre */
+    width: 100%;     /* Lui donne la pleine largeur de la fenêtre */
+    z-index: 1000;   /* S'assure qu'il est au-dessus des autres éléments lors du défilement */
+    /* Assurez-vous d'avoir une couleur d'arrière-plan pour éviter que le contenu ne transperce */
+    background-color: #000; /* Ou la couleur de fond de votre en-tête */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5); /* Optionnel: ajoute une légère ombre pour le distinguer */
+
+    /* Vos styles existants pour le header (padding, display, justify-content, etc.) */
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #222;
+}
+
+/* --- TRÈS IMPORTANT : Éviter que le contenu ne passe sous l'en-tête fixé --- */
+/* Le header étant fixé, il est retiré du flux normal du document. Le contenu suivant commencera
+   donc tout en haut de la page, sous le header. Pour éviter cela, vous devez ajouter
+   un padding-top au corps du document (ou à votre balise <main>) égal à la hauteur de votre header. */
+
+body {
+    /* La hauteur de votre header est d'environ 60px (20px top + 20px bottom padding + ~20px hauteur du contenu).
+       Ajustez cette valeur si votre header a une hauteur différente.
+       Il est recommandé de laisser un peu plus d'espace pour plus de sécurité. */
+    padding-top: 80px; /* Ajustez cette valeur à la hauteur réelle de votre header + un petit extra */
+}
+
+/* Si vous avez un reset CSS qui fixe le margin du body à 0, assurez-vous qu'il ne le surcharge pas */
+body, html {
+    margin: 0;
+    padding: 0; /* Si vous avez déjà un padding sur body ou html, ajustez plutôt le padding-top */
+}
+
+/* Si vous utilisez l'animation sur <main>, vous pourriez aussi mettre le padding-top sur <main>
+   si votre <main> est le premier élément après le <body> ou s'il gère lui-même le flux de contenu */
+/*
+main {
+    padding-top: 80px;
+}
+*/

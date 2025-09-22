@@ -1,0 +1,25 @@
+<div class="video-controls">
+    <button id="prevVideoButton" class="control-button"><i class="fas fa-backward"></i> Précédent</button>
+    <button id="nextVideoButton" class="control-button"><i class="fas fa-forward"></i> Suivant</button>
+</div>
+
+
+
+
+// Dans watch.php, à l'intérieur de <script> ... </script>
+document.addEventListener('DOMContentLoaded', function() {
+    // ... (votre code JavaScript existant pour l'autoplay et les autres contrôles) ...
+
+    const prevVideoButton = document.getElementById('prevVideoButton');
+
+    if (prevVideoButton) {
+        prevVideoButton.addEventListener('click', function() {
+            window.history.back(); // Retourne à la page précédente dans l'historique du navigateur
+            console.log('Retour à la page précédente.');
+        });
+    }
+
+    // ... (le reste de votre code JavaScript pour autoplay, relatedVideos, etc.) ...
+});
+
+$mail->Password   = 'eany kblm aize jxrs';
